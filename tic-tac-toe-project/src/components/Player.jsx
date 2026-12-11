@@ -1,15 +1,15 @@
 import { useState } from "react";
 
-export default function Player({ name, symbol, isActive }) {
+export default function Player({ name, symbol, isActive, onChangeName }) {
   const [isEditing, setIsEditing] = useState(false);
-  const [playerName, setPlayerName] = useState(name);
 
   function handleEditClick() {
+    // El updater recibe el valor actual y lo invierte para alternar edicion.
     setIsEditing((editing) => !editing);
   }
 
   function handleNameChange(event) {
-    setPlayerName(event.target.value);
+    onChangeName(symbol, event.target.value);
   }
   
   function showOrEditPlayerName() {
@@ -17,11 +17,11 @@ export default function Player({ name, symbol, isActive }) {
       <input
         type="text"
         required
-        value={playerName}
+        value={name}
         onChange={handleNameChange}
       />
     ) : (
-      <span className="player-name">{playerName}</span>
+      <span className="player-name">{name}</span>
     );
   }
 

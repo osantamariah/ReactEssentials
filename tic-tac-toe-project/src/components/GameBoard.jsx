@@ -4,9 +4,11 @@ const initialGameBoard = [
   [null, null, null],
 ];
 
-export default function GameBoard({ onSelectSquare, turns }) {
+export default function GameBoard({ onSelectSquare, turns, disabled }) {
+  // Copiamos cada fila para poder llenarla sin modificar initialGameBoard.
   const gameBoard = initialGameBoard.map((row) => [...row]);
 
+  // Aplicamos el historial a la copia para obtener el tablero actual.
   for (const turn of turns) {
     const {
       square: { row, col, player },
@@ -16,6 +18,7 @@ export default function GameBoard({ onSelectSquare, turns }) {
 
   return (
     <ol id="game-board">
+      {/* map convierte las filas y casillas del tablero en elementos de React. */}
       {gameBoard.map((row, rowIndex) => (
         <li key={rowIndex}>
           <ol>
@@ -23,7 +26,7 @@ export default function GameBoard({ onSelectSquare, turns }) {
               <li key={colIndex}>
                 <button
                   onClick={() => onSelectSquare(rowIndex, colIndex)}
-                  disabled={playerSymbol !== null}
+                  disabled={disabled || playerSymbol !== null}
                 >
                   {playerSymbol}
                 </button>
