@@ -49,6 +49,12 @@ export default function TimerChallengeInterval({ title, targetTime }) {
     dialogRef.current?.showModal();
   }
 
+  function handleReset() {
+    setTimerStarted(false);
+    setResult("lost");
+    setTimeRemaining(targetTime);
+  }
+
   return (
     <>
       <ResultModal
@@ -56,6 +62,7 @@ export default function TimerChallengeInterval({ title, targetTime }) {
         targetTime={targetTime}
         result={result}
         remainingTime={timeRemaining}
+        onReset={handleReset}
       />
       <section className="challenge">
         <h2>{title}</h2>
