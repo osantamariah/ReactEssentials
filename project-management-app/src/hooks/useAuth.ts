@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { login as loginApi } from '../services/authService'
+import * as authService from '../services/authService'
 import type { User } from '../models/User'
 
 export const useAuth = () => {
@@ -11,7 +11,7 @@ export const useAuth = () => {
 
   const login = async (username: string, password: string) => {
     try {
-      const data = await loginApi(username, password)
+      const data = await authService.login(username, password)
       if (data.length === 0) {
         toast.error('Invalid credentials')
         return false
