@@ -11,12 +11,7 @@ export const useAuth = () => {
 
   const login = async (username: string, password: string) => {
     try {
-      const data = await authService.login(username, password)
-      if (data.length === 0) {
-        toast.error('Invalid credentials')
-        return false
-      }
-      const u = data[0]
+      const u = await authService.login(username, password)
       setUser(u)
       localStorage.setItem('user', JSON.stringify(u))
       toast.success('Logged in')

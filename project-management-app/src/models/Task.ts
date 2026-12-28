@@ -4,3 +4,5 @@ export type Task = {
   text: string
   done: boolean
 }
+
+export type TaskInput = Omit<Task, 'id'>

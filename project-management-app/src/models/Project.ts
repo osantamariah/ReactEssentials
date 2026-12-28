@@ -5,3 +5,5 @@ export type Project = {
   description: string
   dueDate: string
 }
+
+export type ProjectInput = Omit<Project, 'id'>
