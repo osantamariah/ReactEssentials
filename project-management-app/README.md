@@ -12,15 +12,10 @@ npm install
 ```
 
 ## Run (development)
-Start the API and the dev server in two terminals:
-
 ```bash
-# Terminal 1 - API (json-server)
-npm run server
-
-# Terminal 2 - Vite dev server
 npm run dev
 ```
+This starts json-server (port 3001) and Vite (port 5173) together.
 
 - App: http://localhost:5173
 - API: http://localhost:3001
