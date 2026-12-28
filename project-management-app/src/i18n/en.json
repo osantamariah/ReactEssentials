@@ -1,0 +1,25 @@
+{
+  "app": {
+    "appName": "Project Manager",
+    "login": "Login",
+    "logout": "Logout",
+    "username": "Username",
+    "password": "Password",
+    "welcome": "Welcome, {{name}}",
+    "noProjectSelected": "No project selected",
+    "noProjectHint": "Select a project or get started with a new one",
+    "createProject": "Create new project",
+    "yourProjects": "Your projects",
+    "projectDetails": "Project details",
+    "tasks": "Tasks",
+    "noTasks": "This project does not have any tasks yet.",
+    "addTask": "Add task",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "title": "Title",
+    "description": "Description",
+    "dueDate": "Due date"
+  }
+}

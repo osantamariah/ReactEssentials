@@ -1,0 +1,17 @@
+{
+  "users": [
+    { "id": 1, "username": "alice", "password": "alice123" },
+    { "id": 2, "username": "bob", "password": "bob123" }
+  ],
+  "projects": [
+    { "id": 1, "userId": 1, "title": "Website Redesign", "description": "Revamp the marketing site", "dueDate": "2027-03-15" },
+    { "id": 2, "userId": 1, "title": "Mobile App", "description": "React Native client", "dueDate": "2027-06-01" },
+    { "id": 3, "userId": 2, "title": "API Migration", "description": "Move to v2 endpoints", "dueDate": "2027-02-20" }
+  ],
+  "tasks": [
+    { "id": 1, "projectId": 1, "text": "Design mockups", "done": false },
+    { "id": 2, "projectId": 1, "text": "Implement homepage", "done": false },
+    { "id": 3, "projectId": 2, "text": "Set up navigation", "done": true },
+    { "id": 4, "projectId": 3, "text": "Audit endpoints", "done": false }
+  ]
+}

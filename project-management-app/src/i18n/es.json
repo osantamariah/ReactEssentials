@@ -1,0 +1,25 @@
+{
+  "app": {
+    "appName": "Gestor de Proyectos",
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión",
+    "username": "Usuario",
+    "password": "Contraseña",
+    "welcome": "Bienvenido, {{name}}",
+    "noProjectSelected": "Ningún proyecto seleccionado",
+    "noProjectHint": "Selecciona un proyecto o crea uno nuevo",
+    "createProject": "Crear nuevo proyecto",
+    "yourProjects": "Tus proyectos",
+    "projectDetails": "Detalles del proyecto",
+    "tasks": "Tareas",
+    "noTasks": "Este proyecto aún no tiene tareas.",
+    "addTask": "Agregar tarea",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "title": "Título",
+    "description": "Descripción",
+    "dueDate": "Fecha de entrega"
+  }
+}

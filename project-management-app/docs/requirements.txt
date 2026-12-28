@@ -1,0 +1,173 @@
+Project Management App
+
+
+Observations: 
+
+	This excercise is part of a udemy course. The idea is to design, build, style, configure, re use components, manage state, access DOM elements 
+	and browser APIs with refs and manage JSX rendering positions with portals. 
+	
+	Not sure if we need all of that for example I do not think we should use forwardRef + useImperativeHandle nor portals. 
+	
+	The instructor will code his version but my intention is to have mine. 
+	
+	I prefer to use hooks and typescript. Current project is javascript project.
+
+	We do not have any backend but it would be nice if we can implement one with json server so we can also have some seed data.
+
+	I haven't thought about a page structure because I want to make it simple, maybe components will suffice. 
+	
+	We need to use tailwind css. Instructor attached the classes below. Need your help for styling this accordingly. We are not limited to these
+	classes, we can use others base on our needs. The classes below give us an idea about the look and feel.
+	
+	I am including a small analysis and design. Please plan before implementing. I would like to review your plan and code this step by step.
+	
+	Please create a plan in the project docs folder. 
+
+Overview:
+
+- Sidebar
+	
+	- Your projects
+	
+	- Add projects button (Create new project)
+	
+	- New projects appear in the sidebar
+	
+- Project Detail
+	
+	No project selected
+	
+	"Select a project or get started with a new one"
+	
+	Create new project
+	
+- Add Project form
+	
+	Cancel and Save buttons (Top right hand side)
+	
+	Title
+	Description
+	Due Date (date picker or similar)
+	
+- Add tasks
+
+	- When clicking on a project, details appear at the right hand side along with Task Section. 
+	
+	- Option to delete a project.
+	
+	- Add task button.
+	
+	- If the project has no tasks, message, the project does not have any tasks yet.
+	
+	- Option to delete and edit each task.
+	
+	
+
+css
+	
+<main className="h-screen my-8 flex gap-8">...</main>
+<button className="px-4 py-2 text-xs md:text-base rounded-md bg-stone-700 text-stone-400 hover:bg-stone-600 hover:text-stone-100">...</button>
+<input className="w-full p-1 border-b-2 rounded-sm border-stone-300 bg-stone-200 text-stone-600 focus:outline-none focus:border-stone-600" />
+<p className="flex flex-col gap-1 my-4">...</p>
+<label className="text-sm font-bold uppercase text-stone-500">...</label>
+<dialog className="backdrop:bg-stone-900/90 p-4 rounded-md shadow-md">...</dialog>
+<form className="mt-4 text-right">...</form>
+<h2 className="text-xl font-bold text-stone-700 my-4">...</h2>
+<p className="text-stone-600 mb-4">...</p>
+<div className="w-[35rem] mt-16">...</div>
+<menu className="flex items-center justify-end gap-4 my-4">...</menu>
+<button className="text-stone-800 hover:text-stone-950">...</button>
+<button className="px-6 py-2 rounded-md bg-stone-800 text-stone-50 hover:bg-stone-950">...</button>
+<div className="flex items-center gap-4">
+<input className="w-64 px-2 py-1 rounded-sm bg-stone-200" />
+<button className="text-stone-700 hover:text-stone-950">...</button>
+<div className="mt-24 text-center w-2/3">
+<img className="w-16 h-16 object-contain mx-auto" />
+<h2 className="text-xl font-bold text-stone-500 my-4">...</h2>
+<p className="text-stone-400 mb-4">...</p>
+<p className="mt-8">...</p>
+<aside className="w-1/3 px-8 py-16 bg-stone-900 text-stone-50 md:w-72 rounded-r-xl">
+<h2 className="mb-8 font-bold uppercase md:text-xl text-stone-200">...</h2>
+<ul className="mt-8">...</ul>
+<button className="w-full text-left px-2 py-1 rounded-sm my-1 hover:text-stone-200 hover:bg-stone-800">...</button>
+<div className="w-[35rem] mt-16">...</div>
+<header className="pb-4 mb-4 border-b-2 border-stone-300">...</header>
+<div className="flex items-center justify-between">...</div>
+<h1 className="text-3xl font-bold text-stone-600 mb-2">...</h1>
+<button className="text-stone-600 hover:text-stone-950">...</button>
+<p className="mb-4 text-stone-400">...</p>
+<p className="text-stone-600 whitespace-pre-wrap">...</p>
+<h2 className="text-2xl font-bold text-stone-700 mb-4">Tasks</h2>
+<p className="text-stone-800 my-4">...</p>
+<ul className="p-4 mt-8 rounded-md bg-stone-100">...</ul>
+<li className="flex justify-between my-4">...</li>
+<button className="text-stone-700 hover:text-red-500">...</button>
+
+
+My proposed design
+
+	SidebarComponent
+		
+		Receives a list of projects but we only need to show the name.
+		
+		Not sure if we need to hide/show the sidebar since we are not handling too much data and page spaces is a concern.
+		
+	ProjectListComponent
+	
+		Shows the list of projects in the sidebar. When user clicks on a project, the project detail appears in detail component.
+		
+		What if we have many projects, does pagination look good here? or horizontal scrolling (virtual scrolling or similar)
+
+	ProjectDetailComponent
+		
+		Receives project id and load the associated tasks.
+		
+		I think this is a page where we need two components, project detail and project tasks. 
+		
+		Show project detail
+			
+			title, description due date and the task component (with or without tasks)
+			
+			Edit: We can just edit the information (the fields) without navigating to a form.
+
+			Delete: Delete the project and associated tasks.
+			
+		If no project is selected, we should show 
+			
+			Icon
+			"No project selected"
+			"Select a project or get started with a new one"
+			Create new project button
+		
+
+	ProjectFormComponent (Just to create the project)
+	
+		Cancel and Save buttons (Top right hand side)
+	
+		Title
+		Description
+		Due Date (date picker or similar)
+
+	ProjectTaskComponent 
+	
+		Project id is needed to load tasks.
+		
+		If the project does not have tasks we show: "This project does not have any tasks yet."
+		
+		Add task button.
+		
+		Option to delete and edit each task.
+		
+		Task pagination?
+	
+	LoginComponent
+	
+		User name and password.
+		
+		Users must see only their project and task information.
+		
+		We are using json server, can we hash the user passwords? if not, that is ok, we are not handling tokens or permissions here. 
+	
+	
+
+	
