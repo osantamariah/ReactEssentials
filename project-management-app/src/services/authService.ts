@@ -1,4 +1,4 @@
-import { handleResponse, BASE_URL } from "./http/http";
+import { handleResponse, BASE_URL } from "../http/http";
 import type { User } from "../models/User";
 
 export async function login(

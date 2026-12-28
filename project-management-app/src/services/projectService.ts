@@ -1,4 +1,4 @@
-import { handleResponse, BASE_URL } from './http/http'
+import { handleResponse, BASE_URL } from '../http/http'
 import type { Project } from '../models/Project'
 
 export type ProjectInput = Omit<Project, 'id'>

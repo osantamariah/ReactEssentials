@@ -1,4 +1,4 @@
-import { handleResponse, BASE_URL } from './http/http'
+import { handleResponse, BASE_URL } from '../http/http'
 import type { Task } from '../models/Task'
 
 export type TaskInput = Omit<Task, 'id'>
