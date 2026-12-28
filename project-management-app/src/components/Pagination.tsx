@@ -1,4 +1,10 @@
-export const Pagination = ({ page, totalPages, onChange }: { page: number; totalPages: number; onChange: (p: number) => void }) => {
+type PaginationProps = {
+  page: number
+  totalPages: number
+  onChange: (p: number) => void
+}
+
+export const Pagination = ({ page, totalPages, onChange }: PaginationProps) => {
   if (totalPages <= 1) return null
   return (
     <div className="flex items-center justify-center gap-2 my-4">

@@ -1,34 +1,83 @@
-import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { Project } from '../models/Project'
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { Project } from "../models/Project";
 
-export const ProjectDetail = ({ project, tasksCount, onDelete, onUpdate }: { project: Project; tasksCount: number; onDelete: () => void; onUpdate: (p: Partial<Project>) => void }) => {
-  const { t } = useTranslation()
-  const [editing, setEditing] = useState(false)
-  const [title, setTitle] = useState(project.title)
-  const [description, setDescription] = useState(project.description)
-  const [dueDate, setDueDate] = useState(project.dueDate)
+type ProjectDetailProps = {
+  project: Project;
+  tasksCount: number;
+  onDelete: () => void;
+  onUpdate: (p: Partial<Project>) => void;
+};
 
-  const save = () => { onUpdate({ title, description, dueDate }); setEditing(false) }
+export const ProjectDetail = ({
+  project,
+  tasksCount,
+  onDelete,
+  onUpdate,
+}: ProjectDetailProps) => {
+  const { t } = useTranslation();
+  const [editing, setEditing] = useState(false);
+  const [title, setTitle] = useState(project.title);
+  const [description, setDescription] = useState(project.description);
+  const [dueDate, setDueDate] = useState(project.dueDate);
+
+  const save = () => {
+    onUpdate({ title, description, dueDate });
+    setEditing(false);
+  };
 
   return (
-    <div className="w-[35rem] mt-16">
+    <div className="w-140 mt-16">
       <header className="pb-4 mb-4 border-b-2 border-stone-300">
         <div className="flex items-center justify-between">
           {editing ? (
-            <input className="text-3xl font-bold text-stone-600 mb-2 w-full p-1 border-b-2 rounded-sm border-stone-300 bg-stone-200 focus:outline-none focus:border-stone-600" value={title} onChange={(e) => setTitle(e.target.value)} />
+            <input
+              className="text-3xl font-bold text-stone-600 mb-2 w-full p-1 border-b-2 rounded-sm border-stone-300 bg-stone-200 focus:outline-none focus:border-stone-600"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+            />
           ) : (
-            <h1 className="text-3xl font-bold text-stone-600 mb-2">{project.title}</h1>
+            <h1 className="text-3xl font-bold text-stone-600 mb-2">
+              {project.title}
+            </h1>
           )}
           <div className="flex gap-2">
-            {editing ? <button className="text-stone-600 hover:text-stone-950" onClick={save}>{t('app.save')}</button> : <button className="text-stone-600 hover:text-stone-950" onClick={() => setEditing(true)}>{t('app.edit')}</button>}
-            <button className="text-stone-600 hover:text-red-500" onClick={onDelete}>{t('app.delete')}</button>
+            {editing ? (
+              <button
+                className="text-stone-600 hover:text-stone-950"
+                onClick={save}
+              >
+                {t("app.save")}
+              </button>
+            ) : (
+              <button
+                className="text-stone-600 hover:text-stone-950"
+                onClick={() => setEditing(true)}
+              >
+                {t("app.edit")}
+              </button>
+            )}
+            <button
+              className="text-stone-600 hover:text-red-500"
+              onClick={onDelete}
+            >
+              {t("app.delete")}
+            </button>
           </div>
         </div>
         {editing ? (
           <>
-            <textarea className="mb-4 text-stone-400 w-full p-1 border-b-2 rounded-sm border-stone-300 bg-stone-200 focus:outline-none focus:border-stone-600" value={description} onChange={(e) => setDescription(e.target.value)} />
-            <input type="date" className="mb-4 text-stone-400 w-full p-1 border-b-2 rounded-sm border-stone-300 bg-stone-200 focus:outline-none focus:border-stone-600" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+            <textarea
+              className="mb-4 text-stone-400 w-full p-1 border-b-2 rounded-sm border-stone-300 bg-stone-200 focus:outline-none focus:border-stone-600"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
+            <input
+              type="date"
+              className="mb-4 text-stone-400 w-full p-1 border-b-2 rounded-sm border-stone-300 bg-stone-200 focus:outline-none focus:border-stone-600"
+              value={dueDate}
+              onChange={(e) => setDueDate(e.target.value)}
+            />
           </>
         ) : (
           <>
@@ -39,5 +88,5 @@ export const ProjectDetail = ({ project, tasksCount, onDelete, onUpdate }: { pro
       </header>
       <p className="text-stone-600 mb-4">{tasksCount} tasks</p>
     </div>
-  )
-}
+  );
+};

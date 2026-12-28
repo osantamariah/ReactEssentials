@@ -1,6 +1,13 @@
 import { ReactNode } from 'react'
 
-export const EmptyState = ({ icon, title, message, action }: { icon?: ReactNode; title: string; message: string; action?: ReactNode }) => {
+type EmptyStateProps = {
+  icon?: ReactNode
+  title: string
+  message: string
+  action?: ReactNode
+}
+
+export const EmptyState = ({ icon, title, message, action }: EmptyStateProps) => {
   return (
     <div className="mt-24 text-center w-2/3 mx-auto">
       {icon && <div className="w-16 h-16 mx-auto mb-4">{icon}</div>}
