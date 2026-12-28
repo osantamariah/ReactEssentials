@@ -35,7 +35,12 @@ const App = () => {
           </h2>
         </div>
         <LoginForm onLogin={login} />
-        <ToastContainer />
+        <ToastContainer
+          position="top-right"
+          autoClose={4000}
+          closeOnClick
+          pauseOnHover
+        />
       </main>
     );
   }
@@ -104,7 +109,12 @@ const App = () => {
         </div>
       </main>
       <Footer />
-      <ToastContainer />
+      <ToastContainer
+        position="top-right"
+        autoClose={4000}
+        closeOnClick
+        pauseOnHover
+      />
     </div>
   );
 };
