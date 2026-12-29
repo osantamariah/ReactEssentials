@@ -9,6 +9,13 @@ type ProjectDetailProps = {
   onUpdate: (p: Partial<Project>) => void;
 };
 
+// ProjectDetail renders the selected project's header (title, description, due
+// date) with inline edit and delete actions.
+//
+// Note: App.tsx keys this component by `project-detail-${selected.id}`, so it
+// remounts whenever the selected project changes. That resets the local
+// `editing`/`title`/`description`/`dueDate` draft state and prevents stale
+// draft input from leaking across project switches.
 export const ProjectDetail = ({
   project,
   tasksCount,

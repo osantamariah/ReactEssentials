@@ -1,10 +1,10 @@
 # Project Management App — Implementation Plan
 
 ## Status
-- Stack: Vite + React 19 + Tailwind CSS 4.3 (installed)
-- Language: JavaScript (user prefers TypeScript)
-- Backend: none yet (json-server proposed for seed data)
-- Entry: `src/index.css` uses Tailwind v3 `@tailwind` directives; `tailwind.config.js` and `postcss.config.js` are v3-style — **incompatible with Tailwind v4**
+- Stack: Vite + React 19 + TypeScript + Tailwind CSS 4.3 + json-server 0.17.4
+- Language: TypeScript
+- Backend: json-server (stable 0.17.4) with db.json seed data
+- Entry: src/index.css uses Tailwind v4 `@import "tailwindcss"`; src/vite-env.d.ts for Vite client types
 
 ## Goals (from docs/requirements.txt)
 - Sidebar: list of projects, "Add projects" button, new projects appear in sidebar
@@ -43,25 +43,46 @@ React `useState`/`useReducer` + `useRef` where DOM access is needed. No `forward
 ### 7. Step-by-step
 Implement incrementally so user can review each stage.
 
-## Component structure (proposed)
+## Component structure (actual)
 ```
 src/
   components/
-    Sidebar.tsx          # project list + add project button
-    ProjectList.tsx      # renders projects in sidebar
-    ProjectDetail.tsx    # project header + tasks (edit inline, delete)
-    ProjectForm.tsx      # create project dialog/form (Cancel/Save top right)
-    ProjectTask.tsx      # task list per project (add/edit/delete, empty state)
-    EmptyState.tsx       # reusable empty view
-    Pagination.tsx        # reusable pager (prev/next + page numbers)
-    Header.tsx            # app header: logged-in user info + logout
-    Footer.tsx            # simple elegant footer
+    EmptyState.tsx
+    Footer.tsx
+    Header.tsx
+    LanguageSwitcher.tsx
+    LoginForm.tsx
+    Pagination.tsx
+    ProjectDetail.tsx
+    ProjectForm.tsx
+    ProjectTask.tsx
+    Sidebar.tsx
   hooks/
-    useProjects.ts       # projects CRUD (local or json-server)
-    useTasks.ts          # tasks CRUD
-    useAuth.ts           # optional login state
-  App.tsx                # layout: main h-screen flex gap-8, sidebar + detail
+    useAuth.ts
+    useProjects.ts
+    useTasks.ts
+  http/
+    http.ts
+  i18n/
+    en.json
+    es.json
+    index.ts
+  models/
+    Project.ts
+    Task.ts
+    User.ts
+  services/
+    authService.ts
+    projectService.ts
+    taskService.ts
+  App.tsx
   main.tsx
+  vite-env.d.ts
+tests/
+  components/
+  hooks/
+  services/
+  setup.ts
 ```
 
 ## Implementation order
@@ -76,7 +97,7 @@ src/
 9. Implement `ProjectTask` (add/edit/delete tasks, empty message, `Pagination`).
 10. `LoginForm` (required) + per-user filtering; after login show sidebar with no project selected.
 11. `Pagination` component (reusable pager) — refine/extract if not already done.
-12. Create `README.md` (install, dev/server usage, endpoints, seed data).
+13. Add unit tests under `tests/` (services, hooks, components) with Vitest + RTL.
 
 ## Pagination (decided)
 Both project list (sidebar) and task list use **client-side pagination, 10 items per page**, plus a scrollable container (`max-h` with `overflow-y-auto`) so the sidebar never grows the page vertically. Virtual scrolling (e.g. `react-window`) is deferred — pagination is simpler and sufficient at this scale; revisit if lists exceed ~1000 items.
@@ -89,7 +110,13 @@ Both project list (sidebar) and task list use **client-side pagination, 10 items
 - **Header**: shows logged-in username + logout action (top of app).
 - **Footer**: simple, elegant footer (bottom of app).
 
-## Routing
+## Testing (planned)
+- Framework: Vitest + React Testing Library + jsdom (Vite-native, fast).
+- Location: separate `tests/` folder mirroring `src/` (tests/components, tests/hooks, tests/services). Keeps src clean.
+- Coverage targets: services (http/handleResponse, authService, projectService, taskService), hooks (useAuth, useProjects, useTasks), key components (LoginForm, Sidebar, ProjectForm, ProjectTask, Pagination, LanguageSwitcher).
+- Mocking: mock `fetch` via `vi.fn()` / `msw` (optional) for service tests; mock services in hook tests.
+- Scripts: `test` (vitest), `test:ui` (vitest --ui), `test:coverage`.
+- Setup: `tests/setup.ts` (jest-dom matchers), configured in `vite.config.ts` test block.
 No routes needed for this scope. View switching is state-based (selected project id in `App` state), matching the user's "components will suffice" preference. React Router can be added later if URL sharing/deep-linking to a project is desired.
 
 ## Additional design considerations
@@ -107,3 +134,30 @@ No routes needed for this scope. View switching is state-based (selected project
 - Seeds: users/projects/tasks with `userId` FK (see §5).
 - Portals/`forwardRef`: not needed; user's observation stands (see §6).
 - Initial observations (component split, styling classes, no backend initially) are accurate and reflected above.
+
+## Verification (latest)
+- `npm run typecheck`: pass
+- `npx tsc -p tests --noEmit`: pass
+- `npm run lint`: pass
+- `npm run build`: pass
+- Mocked suite: 82 tests passed, 3 skipped
+- Integration suite: 3 tests passed with json-server running without --watch
+- Coverage: not rerun in this pass; last recorded 99.19% statements, 92.42% branches, 98.76% functions, 100% lines
+
+## Known issue: json-server writes + Vite HMR
+Vite's dev server watches the project directory, including `db.json`. When
+json-server writes to `db.json` (e.g. creating a task), Vite detects the file
+change and triggers a full HMR page reload, which clears React state such as
+the selected project id (`selectedId` -> `null`). The user then sees
+`EmptyState` instead of the previously selected project.
+
+Fixes applied:
+- `package.json`: `server` script runs `json-server db.json --port 3001`
+  **without** `--watch`.
+- `vite.config.ts`: `server.watch.ignored: ['**/db.json']` so Vite does not
+  reload on backend database writes.
+- README.md documents this behavior.
+
+Do not re-add `--watch` to json-server when running `npm run dev`.
+
+

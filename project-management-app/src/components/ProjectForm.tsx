@@ -12,20 +12,24 @@ export const ProjectForm = ({ onSave, onCancel }: ProjectFormProps) => {
   const [description, setDescription] = useState("");
   const [dueDate, setDueDate] = useState("");
 
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (title.trim()) await onSave({ title, description, dueDate });
+  };
+
   return (
-    <div className="w-140 mt-16">
+    <form className="w-140 mt-16" onSubmit={submit}>
       <menu className="flex items-center justify-end gap-4 my-4">
         <button
+          type="button"
           className="text-stone-800 hover:text-stone-950"
           onClick={onCancel}
         >
           {t("app.cancel")}
         </button>
         <button
+          type="submit"
           className="px-6 py-2 rounded-md bg-stone-800 text-stone-50 hover:bg-stone-950"
-          onClick={() => {
-            if (title.trim()) onSave({ title, description, dueDate });
-          }}
         >
           {t("app.save")}
         </button>
@@ -61,6 +65,6 @@ export const ProjectForm = ({ onSave, onCancel }: ProjectFormProps) => {
           onChange={(e) => setDueDate(e.target.value)}
         />
       </p>
-    </div>
+    </form>
   );
 };

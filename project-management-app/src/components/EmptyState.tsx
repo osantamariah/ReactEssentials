@@ -1,13 +1,18 @@
-import { ReactNode } from 'react'
+import { ReactNode } from "react";
 
 type EmptyStateProps = {
-  icon?: ReactNode
-  title: string
-  message: string
-  action?: ReactNode
-}
+  icon?: ReactNode;
+  title: string;
+  message: string;
+  action?: ReactNode;
+};
 
-export const EmptyState = ({ icon, title, message, action }: EmptyStateProps) => {
+export const EmptyState = ({
+  icon,
+  title,
+  message,
+  action,
+}: EmptyStateProps) => {
   return (
     <div className="mt-24 text-center w-2/3 mx-auto">
       {icon && <div className="w-16 h-16 mx-auto mb-4">{icon}</div>}
@@ -15,5 +20,5 @@ export const EmptyState = ({ icon, title, message, action }: EmptyStateProps) =>
       <p className="text-stone-400 mb-4">{message}</p>
       {action}
     </div>
-  )
-}
+  );
+};

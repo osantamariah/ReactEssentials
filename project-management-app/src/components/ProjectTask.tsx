@@ -11,6 +11,13 @@ type ProjectTaskProps = {
   onDelete: (id: number) => void;
 };
 
+// ProjectTask renders the task list for the selected project: add, toggle done,
+// and delete tasks, with client-side pagination.
+//
+// Note: App.tsx keys this component by `project-tasks-${selected.id}`, so it
+// remounts whenever the selected project changes. That resets the local
+// `text` input and `page` state and prevents stale draft/input from leaking
+// across project switches.
 export const ProjectTask = ({
   tasks,
   onAdd,
@@ -37,6 +44,7 @@ export const ProjectTask = ({
           placeholder={t("app.addTask")}
         />
         <button
+          type="button"
           className="text-stone-700 hover:text-stone-950"
           onClick={() => {
             if (text.trim()) {
